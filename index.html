@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            padding: 20px 0;
+        }
+
+        .container-imagenes {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            color: #b91c1c;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .grid-imagenes {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+            margin-bottom: 40px;
+        }
+
+        .grid-adicionales {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .imagen-item {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .imagen-contenedor {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .imagen-contenedor::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .imagen-contenedor:hover::before {
+            left: 100%;
+        }
+
+        .imagen-item:hover {
+            transform: translateY(-15px) scale(1.05);
+        }
+
+        .imagen-item:hover .imagen-contenedor {
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.3), 0 0 30px rgba(220, 38, 38, 0.2), inset 0 0 0 3px #dc2626;
+        }
+
+        .imagen-wrapper {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f3f4f6;
+        }
+
+        .imagen-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: all 0.4s ease;
+            filter: brightness(0.95);
+        }
+
+        .imagen-item:hover .imagen-wrapper img {
+            transform: scale(1.1);
+            filter: brightness(1.05) contrast(1.1);
+        }
+
+        .imagen-titulo {
+            text-align: center;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #1f2937;
+            line-height: 1.4;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .imagen-item:hover .imagen-titulo {
+            color: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .imagen-contenedor::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #dc2626, #ef4444, #dc2626);
+            transform: translateX(-50%);
+            transition: width 0.4s ease;
+        }
+
+        .imagen-item:hover .imagen-contenedor::after {
+            width: 80%;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .imagen-item { animation: fadeInUp 0.6s ease backwards; }
+        .imagen-item:nth-child(1) { animation-delay: 0.1s; }
+        .imagen-item:nth-child(2) { animation-delay: 0.15s; }
+        .imagen-item:nth-child(3) { animation-delay: 0.2s; }
+        .imagen-item:nth-child(4) { animation-delay: 0.25s; }
+        .imagen-item:nth-child(5) { animation-delay: 0.3s; }
+        .imagen-item:nth-child(6) { animation-delay: 0.35s; }
+        .imagen-item:nth-child(7) { animation-delay: 0.4s; }
+        .imagen-item:nth-child(8) { animation-delay: 0.45s; }
+        .imagen-item:nth-child(9) { animation-delay: 0.5s; }
+        .imagen-item:nth-child(10) { animation-delay: 0.55s; }
+        .imagen-item:nth-child(11) { animation-delay: 0.6s; }
+        .imagen-item:nth-child(12) { animation-delay: 0.65s; }
+
+        @media (max-width: 1200px) {
+            .grid-imagenes { grid-template-columns: repeat(4, 1fr); gap: 25px; }
+            .grid-adicionales { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .grid-imagenes, .grid-adicionales { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+            .titulo-seccion { font-size: 1.8em; }
+            .imagen-wrapper { height: 120px; }
+        }
+
+        @media (max-width: 480px) {
+            .grid-imagenes { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .grid-adicionales { grid-template-columns: 1fr; gap: 15px; }
+            .imagen-wrapper { height: 100px; }
+            .imagen-titulo { font-size: 0.85em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-imagenes">
+        <h1 class="titulo-seccion">DATOS EN SALUD</h1>
+        
+        <div class="grid-imagenes">
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/demograf%C3%ADa-y-salud" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qQHIRZYgVviOWNSusyM2QebqrZjaRxFgEw0uRBrpXODBHTpgKEQGtCY3yzrjrC1j1W7qORsPDijf3xfXimnYp7M4LNMltR1rFN5ABpd8UUCYmeHJ7-INlW7wj4FASMaFKBNBYsuz_MmmzdvMy4HSKcTqwjhQqrn8g2Vk82u8ZpFM6H2QoLtFRXwzQdXTok?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Indicadores Demográficos">
+                    </div>
+                    <div class="imagen-titulo">Indicadores de la estructura y dinámica demográfica</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/morbilidad-atendida" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7p029MRqZHlUKUTG6yujW4M6vEaAdSymqDvmBXKzabwyWGLR4mLi_pH2yCiGgYVNWFlntz4F2Lh_0h6YHnQaojLgxQfHNsWjMYvjHhtoBTDDeIYFgS-KVwm96_TLJS41w_nzg7N1LNf4V03WzEsHLa_km5Cd0QEbIOBl0PmTLhuGxQ7yOITz9N7DdDTnn9H?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Morbilidad Atendida">
+                    </div>
+                    <div class="imagen-titulo">Morbilidad Atendida</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/salud-ambiental" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qqwPw_roz0cvKr50xoif7fzETkeAnpIaIgYzXDy1eNeb1TqWFTTWb4IwQ4-68V4vclltGNYcaYUesOjd4Cl5amDIZWSECgHSC2z998_ai2j_vYXTsQXXFNU-hawvUkOiFVCUnCUwsBeXnet5wEFBXwI-2jkLLjd6ObIhrKPkmQh_442vwoAE8elVM_76op?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Salud Ambiental">
+                    </div>
+                    <div class="imagen-titulo">Salud Ambiental</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/cr%C3%B3nicas" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qvT6Tr6KYFWlXfLG_jKdXstCGNan9QJpCsI_JdrW4KLK4XMLpLe5RnG_yewhfaSbg6tKLvmy9KT23lynKC5ZW-MyZVQwKx1Gxyf4kX-_VyWzwlJMIwxU4is17cVxXbLaqSZZR4nyThBYoZ263dlcjm-g6EicDDt-tzvLoyNlvB2e-4vjt25smEZ2kOFg?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Enfermedades Crónicas">
+                    </div>
+                    <div class="imagen-titulo">Enfermedades crónicas no transmisibles</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/salud-mental" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qiYjV-N4M6s3Sd1ZLN2HawLc6yu20Xk4hO5UpxdhwkJ5_WMQK2e2Bhqaw4wHtZOjpnf06G1oOcFW6j0CgWMnUwEleogwzjT3XKEmtananyfLqPAP1D6HLmiagg0ftfHZdw6ezDHHXzCE7WQIH6kvTHsPfOhMOmk7bVFvSoNLetbvf_VHH2zlWSlO_LhUD6?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Salud Mental">
+                    </div>
+                    <div class="imagen-titulo">Convivencia y Salud Mental</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/nutrici%C3%B3n" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7ptihIdfLjiGkrjKiXMomkFXPzJaOz-e11zzjzu2uHHwYhGndAcJYYdgpBuIUS0F4yUEaG95vGTk7oCBTzRx11tQH7LPnHYntRhgZm9MwVatzUXlDxOachZJ4xWaHiRP_qwTmih9dl-esStF-rBE5uT24OqrycYwaLhECzEGExiXkTVglGxvUoo_lfG?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Nutrición">
+                    </div>
+                    <div class="imagen-titulo">Seguridad Alimentaria y Nutricional</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/salud-sexual-y-reproductiva" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qzOFePLpZtap4Zzt-FAPS28zUMphQ9rqt6KyXtEUdLchBi9ShWQvtg6GmlDXfb7YZALN3GM5-Gb3wBHLVNVyXvavkwyHQU4BEQimKr_9g-bVRSd6TzL0G-RavBd8tJcUglGcj4D8IHpN1l7kB6KQ0414vWjUPlyFQS5Urn8Q_CMig1IrD-C9DgA6oDCZUa?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Salud Sexual">
+                    </div>
+                    <div class="imagen-titulo">Salud Sexual y Reproductiva</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/transmisibles" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7rqg3FRlI1-mfTuzX_R384mcLty4Mimz757hULtoUUyijcpmCguEncCpUY50Y8P1hg7ML7Xrws_Npskdo69tTWnQGJJrlr2AptzdtMGSjW2ch6YN_xe2JOGcol_a1WUyD6XsnW3np4Wr6zJUayOO3gT4Bn1C3sz14wKDQzu2lKOoRqd8M9z6CaECLYe6w?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Enfermedades Transmisibles">
+                    </div>
+                    <div class="imagen-titulo">Enfermedades Transmisibles</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/emergencias-y-desastres" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qwZkPvWMJ-oaspwwws5kKSikdU7-b02344U2dY_Gysfz29EJKNjEiUbAxEs-PSrGvlN-F0BajCyKfKT7tiY2zcU74DtQov80EHqHuscjGasSrZ8sKTgGavqhgI1H6d8DLyNNpO8Rx_dQHAbJ-AE1ZIim3Rg6MPHut1LAvdbUlpwCnsGMLAhNt0AiiZng?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Emergencias">
+                    </div>
+                    <div class="imagen-titulo">Emergencias y Desastres</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/salud-laboral" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7re8TGb1qo6O3hZQ_5DUVUR9AbDtlFvroUfq8W1dlBn-Cax9_6SE-0-9LQTr_GwsdRr205Hf0R_SX-axWFQhDtWFAbDemxp0QoEqBzCjk3z0L0lK5RTmFJHHH02C_a9eYMDESXQfSkdMcvHMnjkUeL4cmBnMzAmNPNDIULNP5B7-38okPvx-SWwL92TvQ?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Salud Laboral">
+                    </div>
+                    <div class="imagen-titulo">Salud y Ámbito Laboral</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/vulnerables" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7pFrJDkveTTbhp2_8tJk3VE62JGD2BmzL7qDyttOfSnCVMitahOzWKBo5JKFbRSsEgg0LyvbqlNLmEpR5glK72BZkCS83ca-95vIZiTUwZHUhnI89x1H1eZiaXg_rPE5_ibKsnxQRWeRzRE-Es-IteDnsuvO2LS2ltWBUHRY9BSj2ppQ9RTXpPW8kdqy5za?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Poblaciones Vulnerables">
+                    </div>
+                    <div class="imagen-titulo">Poblaciones Vulnerables</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/autoridad-sanitaria" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7qXhx68DIH7rz-QyP2FT8ywMdBYA2s5t4OTO3Sff88PzATUdm_8s_sgmzXCcmcoi_irC1KgVsf1uxaPUHaQ776EwNzbcN2fPk45tWkmbBdIFXpKEEgGhyvHooxZOWXwjC4mR36pwtI_QU62r3Jyze0AmhTCcnFgdljX32tEzoVzJVL9kzIksUShGcNuKw?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="Autoridad Sanitaria">
+                    </div>
+                    <div class="imagen-titulo">Fortalecimiento de la Autoridad Sanitaria</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="grid-adicionales">
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/estad%C3%ADsticas-vitales" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7oLRlbFYjSuxESyaoLSZ7KsfjKG6wUic5BH7iQ8Fzip7ZpS3vlHS5g1TnL1AXQbMoU6qHb1Ma3cDYcrRyzbfFIiHyP05jaI20sff7VscwlvuQvkwKe78PWb1tVirxOox5c9pYVAalnnobws7A6x2bDJ7CTbZA21j_q3Q1gxA_6P9RCC-hxpr0dndiQsjtYG?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="RUAF-ND">
+                    </div>
+                    <div class="imagen-titulo">Estadísticas vitales (RUAF-ND)</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/sivigila" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7rUAYW247SCjN0DEXz-Tu0wfSQwMwX1JRiMN1VCAe-BsGowSPYhwlmqoshm_U1vh-2gWQvEBE1YzyZ1GthXhxK-Y-1i1vJPzI0OWr3pZryjryz7MLCUJfm0Z-mHxJLOBwbtBntCmenDlTXEV5YDeWwoHErG2tCWGrthkTvFmiP6jEnOKPxJV1u-zPBFYQ?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="SIVIGILA">
+                    </div>
+                    <div class="imagen-titulo">SIVIGILA</div>
+                </div>
+            </a>
+
+            <a href="https://sites.google.com/view/observatoriosaludcucuta/cerss" class="imagen-item" target="_parent">
+                <div class="imagen-contenedor">
+                    <div class="imagen-wrapper">
+                        <img src="https://lh7-rt.googleusercontent.com/sitesz/AClOY7pPDiC2PYAc2rK9xDMcoIjJT_fDpJf6HLCLtcrl2kFqkXC_bSO2zn-KdLWQhRHHdgoYx2EdvlQgZDxGQxsn_m8xj3oZlevknRT_O8MkyULjytOl5xXJzG-OtDNOErOcqJK2QJRz80zpSQFTyTTM4FBhT4iLGfeho9OIT7Y18v6pF8f5uVDuc_eSzOZzMqlC?key=fkQ-2VUM4yBXEnTHgTLWbw" alt="CERSS">
+                    </div>
+                    <div class="imagen-titulo">Estrategia CERSS</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
